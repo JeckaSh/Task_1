@@ -1,14 +1,20 @@
 import pytest
 from unittest.mock import Mock
 
+from praktikum.burger import Burger
+from constants.data import IngredientsConstants
 
 class TestBurger:
     
-    def test_burger_init(self, burger):
+    def test_burger_init_without_bun(self):
+        burger = Burger()
         assert burger.bun == None
+
+    def test_burger_init_without_ingredients(self):
+        burger = Burger()
         assert burger.ingredients == []
-    
-    @pytest.mark.parametrize('name', [('black bun'), ('white bun'), ('red bun')])
+
+    @pytest.mark.parametrize('name', [(IngredientsConstants.BLACK_BUN), (IngredientsConstants.WHITE_BUN), (IngredientsConstants.RED_BUN)])
     def test_burger_set_bun(self, burger, name):
         bun = Mock()
         bun.get_name.return_value = name
@@ -20,7 +26,7 @@ class TestBurger:
 
         assert burger.bun.get_name() == name
     
-    @pytest.mark.parametrize('name', [('cutlet'), ('dinosaur'), ('sausage')])
+    @pytest.mark.parametrize('name', [(IngredientsConstants.CLASSIC_CUTLET), (IngredientsConstants.DINO), (IngredientsConstants.SAUSAGE)])
     def test_burger_add_ingredients(self, burger, name):
         ingredient = Mock()
         ingredient.get_name.return_value = name

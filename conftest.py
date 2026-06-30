@@ -6,19 +6,21 @@ from praktikum.database import Database
 from praktikum.burger import Burger
 from praktikum.ingredient_types import *
 
+from constants.data import IngredientsConstants
+
 @pytest.fixture
 def bun():
-    bun = Bun('Классическая', 10.0)
+    bun = Bun(IngredientsConstants.CLASSIC_BUN, 10.0)
     return bun
 
 @pytest.fixture
 def ingredient_sauce():
-    ingredient_sauce = Ingredient(INGREDIENT_TYPE_SAUCE, 'Соевый соус', 10.0)
+    ingredient_sauce = Ingredient(INGREDIENT_TYPE_SAUCE, IngredientsConstants.SOE_SAUCE, 10.0)
     return ingredient_sauce
 
 @pytest.fixture
 def ingredient_filling():
-    ingredient_filling = Ingredient(INGREDIENT_TYPE_FILLING, 'Котлета', 30.0)
+    ingredient_filling = Ingredient(INGREDIENT_TYPE_FILLING, IngredientsConstants.CLASSIC_CUTLET, 30.0)
     return ingredient_filling
 
 @pytest.fixture
